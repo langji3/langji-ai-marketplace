@@ -33,14 +33,12 @@ Before editing, briefly record what will change and why it is inside scope.
 - For tiny single-file edits, a lightweight plan is acceptable, but still state the immediate edit and verification path.
 - Borrow only the useful lightweight parts of Superpowers-style work: read necessary context, decompose goals, finish them one by one, guard scope, and review independently. Do not create `.superpowers/` artifacts or hidden workflow state.
 
-## Subagent Collaboration
+## Independent business review (Full Development Flow)
 
-- When the environment supports subagents and the task is complex enough to benefit, prefer delegating independent side tasks that do not block the main implementation.
-- Good subagent tasks include code review, test-gap review, scope/adapter consistency checks, API documentation checks, and security or boundary-condition review.
-- For code-change tasks, after implementation and verification, run an independent subagent review when available before final handoff.
-- If subagents are unavailable or the task is too small to justify them, perform an explicit self-review checklist and record the reason in handoff.
-- Review findings must be fixed before delivery or recorded as accepted residual risk.
-- Subagent review does not replace the developer's final review, self-test, integration testing, PR, merge, or code-quality ownership.
+- After implementation and verification, start a fresh read-only reviewer with no implementation conversation history (in Codex, `fork_turns: "none"`). Give it the approved spec and acceptance criteria, checkout path, and exact change scope including uncommitted work. It may inspect the code and tests. Omit chat summaries, implementation rationale, local plans and the implementer's self-assessment.
+- Have the reviewer derive business scenarios from the spec first, then compare expected and actual behavior against code and tests. Report coverage and cite the requirement and code/test location for each discrepancy; separate ambiguous requirements and unverified cases from defects.
+- The implementer resolves findings and verifies corrections; get the affected scenarios independently rechecked on the updated diff. If the approved business rule changed, confirm the delta and update the spec before re-review. Record unresolved risks and their disposition.
+- If an isolated reviewer cannot run, mark independent review **未完成**, give the reason and report any self-check separately. Do not count self-review or a review of an older affected revision as a pass. Quick Fix retains its focused self-check. The developer still owns final review and integration testing.
 
 ## Do
 
@@ -72,7 +70,7 @@ Record:
 - spec 文档路径和提交状态
 - plan/goals 完成情况
 - 本地 plan 路径和 Git 忽略状态
-- subagent 或独立审查情况；如果未执行，说明原因和替代自检
+- 独立业务评审状态、评审范围与发现、修复复核；未完成时说明原因，自检单列
 - 验证了什么
 - 未覆盖或需开发者复核的点
 

@@ -15,6 +15,8 @@ When the user wants a transferable interface/model catalog, read [catalog extrac
 
 ## CLI Sync or a CLI plan
 
+For a batch of fixes, identify the included commits or diff range, exclude unrelated edits, and compare the resulting verified contract for each affected endpoint with its current Apifox definition. Combine repeated edits to the same endpoint, skip net-zero differences, and present one scoped operation plan for authorization before writing.
+
 Read [CLI synchronization and recovery](references/cli-sync.md). A request for a plan is read-only. Actual external writes require their exact target/operation authorization; repository implementation or catalog approval does not supply it.
 
 Repository API implementation should finish verification before the optional external-write route. Preserve unknown contracts as 待确认.

@@ -24,7 +24,7 @@ AI Dev Protocol intentionally borrows these ideas:
 - Context hygiene: read enough project context to act safely, but avoid loading unrelated files.
 - Plan discipline: split non-trivial work into goals before implementation.
 - Scope guard: stop and explain when implementation needs to expand beyond the confirmed spec.
-- Review pass: use subagent or independent review when available; otherwise record fallback self-review.
+- Review pass: in the full flow, a fresh reviewer checks business behavior against the approved spec without inheriting the implementation conversation. Record an unavailable independent review as incomplete. Quick Fix keeps its focused self-check.
 - Handoff quality: final delivery should help the developer take over review, integration testing, and follow-up work.
 - Recovery mode: infer current workflow state from Git, spec, plan, and commits so work can continue after interruption.
 - Artifact policy: keep temporary AI execution state out of business commits.
@@ -59,8 +59,8 @@ AI Dev Protocol owns routing and workflow gates. Optional tools and borrowed met
 - One obvious entry: users should normally trigger `ai-dev-protocol`.
 - Router ownership: only the main skill is discoverable and user-facing; phase files are internal modules selected by the router.
 - Small phase modules: each internal file owns one stage and stays concise.
-- Proportional process: user-approved low-risk small edits may use the Quick Fix Path without branches, specs, plans, commits, or merge-back; final verification remains with the user.
-- Conservative fallback: API, schema, database, auth/security, dependency/build, cross-module, release, and branch-integration changes always use the full flow; uncertainty also selects the full flow.
+- Proportional process: user-approved low-risk small edits may use the Quick Fix Path without a new branch, spec or plan. Commit only when requested, using the same Chinese commit convention. Final verification remains with the user.
+- Conservative fallback: breaking or uncertain API contracts, database migrations, auth/security, dependency/build, cross-module, release, and branch-integration changes use the full flow. A narrow, understood, backward-compatible API change can qualify for Quick Fix.
 - Visible gates: branch source, spec confirmation, implementation start, commit, and merge-back should be explicit; merge-back requires its own developer authorization after implementation and verification reporting.
 - Recoverable state: inspect the source and target revisions, worktree identity, spec blob, approval evidence, and verified revision before deciding the next step. A plan checkbox alone proves neither approval nor verification.
 - Contextual authorization: confirmation of a concrete proposal applies to its unchanged scope, including when that proposal is saved as a spec. Integration and external writes retain their separately scoped authorization.

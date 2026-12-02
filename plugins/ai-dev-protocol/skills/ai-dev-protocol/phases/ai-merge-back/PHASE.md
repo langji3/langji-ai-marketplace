@@ -11,6 +11,7 @@ Use after verified work is complete on an `ai/...` branch. Treat merge-back as a
 - Spec document is committed under `docs/specs/`.
 - Local plan was used and is not tracked by Git.
 - Verification ran, or blocker is recorded.
+- Full-flow independent business review covered the change being proposed. If it could not run, report the outstanding review instead of declaring the change ready.
 - Working tree is clean except intended committed changes.
 
 ## Execution Authorization

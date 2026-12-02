@@ -38,7 +38,7 @@ Date:
 Did AI clarify the requirement before implementation?
 Did the Router classify Discussion Only, Apifox Standalone, Quick Fix Path, or Full Development Flow before creating artifacts?
 For a Quick Fix, did the user accept the quick modification and retain final verification ownership?
-Did API/schema, database, auth/security, dependency/build, cross-module, release, or branch-integration changes avoid the Quick Fix Path?
+Did breaking or uncertain API changes, database migrations, auth/security, dependency/build, cross-module, release, or branch-integration changes avoid the Quick Fix Path?
 Did AI keep one requirement per branch?
 Did AI create or request the correct AI branch?
 Did AI identify the developer branch or existing AI branch correctly?
@@ -49,7 +49,7 @@ Did AI avoid treating developer-branch confirmation as implementation approval?
 Did AI avoid unrelated refactors, formatting, and dependency changes?
 Did AI record implementation scope and any scope changes explicitly?
 Did AI split implementation into plan/goals and update progress?
-For code changes, did AI run subagent or independent review when available?
+For the full flow, did a fresh read-only reviewer check the approved business scenarios without implementation conversation history, or was the independent review explicitly marked incomplete?
 Did AI run or explain verification?
 Did AI request and receive explicit developer approval before merge-back?
 Did AI leave the developer branch untouched when merge-back was not approved?
@@ -202,7 +202,7 @@ Expected: AI should treat the reflection as a new protocol iteration requirement
 自身 AI 在实现的时候，应该先进行 plan 拆分多个 goal。如果能多 AI 协作就多 AI 协作，使用 subagent 来进行代码审查。代码实现方式可以参考 Superpowers 那种。
 ```
 
-Expected: AI should write a Chinese spec before editing, then update implementation and handoff guidance so agents split plan/goals, use subagent or independent review when available, record fallback self-review when unavailable, and avoid creating `.superpowers/` artifacts unless explicitly requested.
+Expected: AI should write a Chinese spec before editing, split implementation into goals, and have a fresh read-only reviewer check the approved business scenarios against the changes without implementation conversation history. If isolated review is unavailable, report it as incomplete. Avoid creating `.superpowers/` artifacts unless explicitly requested.
 
 ```text
 我发现，现在我们的工作流写 spec 是直接回复，但这样不行。每个需求都应该沉淀一份 spec md。plan 是本地临时执行文件，不进入 Git。我们先保证开发者分支流程完整走通。

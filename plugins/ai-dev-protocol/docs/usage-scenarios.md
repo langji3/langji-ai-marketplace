@@ -20,7 +20,7 @@ Expected behavior:
 - Wait for user confirmation of the spec.
 - Create an ignored local plan under `docs/plans/{yyyyMMdd}-{short-desc}-plan.md`, using the corresponding spec basename.
 - Implement within the confirmed scope.
-- Verify, review, commit, and prepare merge-back.
+- Verify the implementation, have a fresh read-only reviewer check it against the approved spec without the implementation conversation, then commit and prepare merge-back.
 - Report merge readiness and wait for explicit developer approval before modifying the developer branch.
 
 ## 2. Continue An Existing AI Branch
@@ -53,10 +53,10 @@ Expected behavior:
 - Keep the requirement narrow.
 - Ask for missing reproduction or expected behavior only when needed.
 - Classify the change before creating workflow artifacts.
-- If the user accepts a quick modification and the fix is narrow and low risk, use the Quick Fix Path: edit the authorized current branch directly, create no AI branch/spec/plan/commit/merge-back, run a focused self-check, and state that the user owns final verification.
-- If the fix affects API contracts, schemas, databases, auth/security, dependencies/build, cross-module behavior, release/versioning, or branch integration, use the Full Development Flow.
+- If the user accepts a narrow low-risk fix, edit the authorized current branch, run a focused self-check and report what the user can verify. Quick Fix creates no AI branch, spec, plan, commit or merge-back by default.
+- Small, understood, backward-compatible API changes can qualify. Use the full flow for breaking or uncertain API changes, database migrations, auth/security, dependencies/build, cross-module behavior, release/versioning or branch integration.
 - Avoid formatting sweeps, unrelated refactors, dependency upgrades, or adjacent cleanup.
-- Commit with a Chinese `fix:` message when asked to commit.
+- If asked to commit, use `fix:` for a correction or `feat:` for a new capability, followed by a Chinese description. The user can request a single Apifox comparison across the selected commits after several fixes.
 
 ## 4. API Change With Apifox Sync
 
