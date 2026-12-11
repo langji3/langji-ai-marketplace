@@ -6,17 +6,11 @@
   },
   "plugins": [
     {
-      "name": "ai-dev-protocol",
-      "displayName": "AI Dev Protocol",
-      "description": "Lightweight team workflow plugin for AI-assisted development and gated Apifox API/catalog/CLI synchronization.",
-      "sourceRepository": "https://github.com/langji3/ai-dev-protocol",
-      "version": "2.3.0",
-      "category": "Coding",
-      "tools": [
-        "codex",
-        "claude-code",
-        "cursor"
-      ]
+      "name": "apifox-fast",
+      "displayName": "Apifox Fast",
+      "status": "registered",
+      "description": "Apifox 工具插件（已登记，尚未发布）。",
+      "category": "Coding"
     },
     {
       "name": "code-simplifier",

@@ -2,13 +2,13 @@
 
 ## 背景与目标
 
-现有 `ai-dev-protocol` 负责开发流程；代码实现仍可能因假想需求、冗余抽象和未核实的数据关系而变得难以连续阅读。新增可单独安装和维护的 `code-simplifier` 插件，只有一个公开 skill，帮助编写、修改或审查代码时选择必要的结构，并保持已有行为。
+代码实现可能因假想需求、冗余抽象和未核实的数据关系而变得难以连续阅读。新增可单独安装和维护的 `code-simplifier` 插件，只有一个公开 skill，帮助编写、修改或审查代码时选择必要的结构，并保持已有行为。
 
 ## 分支与授权
 
 - 用户在来源聊天“调研兼容的 Coding Skills”（`01a0eb2c-9648-7643-a891-d3e91d5374f8`）确认目标、范围和代表性验收案例，授权在本项目实施；本聊天确认 `main` 是开发者聚合分支。
 - 开发者分支与合回目标：`main`；来源 commit：`90571a67442d4cacdabc67d49a8cff19bd6cc3ca`。
-- Marketplace 隔离分支：`codex/20260929-langji-code-simplifier`；工作目录：`C:\Users\14550\.codex\worktrees\code-simplifier\langji-ai-marketplace`。独立源码目录：`D:\Project\personal\code-simplifier`，与 `D:\Project\personal\ai-dev-protocol` 同级。
+- Marketplace 隔离分支：`codex/20260929-langji-code-simplifier`；工作目录：`C:\Users\14550\.codex\worktrees\code-simplifier\langji-ai-marketplace`。独立源码目录：`D:\Project\personal\code-simplifier`。
 - 初始实施不合并或推送。验收后用户另行授权两仓合并、推送，并明确授权建立公开的 `langji3/code-simplifier` 源仓库；个人已安装插件配置仍不改。
 
 ## 本次范围
@@ -23,7 +23,7 @@
 ## 非目标
 
 - 不改 `ai-image-gen` 业务代码；不安装整个上游技能包，不加入其分支、提交等流程规则。
-- 不复制 ai-dev-protocol 的需求、spec、计划、提交、合并和交付流程；不加隐藏状态、额外公开 skill、无用目录或通用发布框架。
+- 不接管需求、计划、提交、合并和交付流程；不加隐藏状态、额外公开 skill、无用目录或通用发布框架。
 - 不将上游 JS/React 专属风格施加到 Java 或其他项目；不借简化删除功能。
 
 ## 影响区域
@@ -31,12 +31,12 @@
 - 源码：`D:\Project\personal\code-simplifier` 内的清单、skill、许可/来源说明、验证及更新说明。
 - Marketplace 快照：`plugins/code-simplifier/` 及其独立版本/来源校验。
 - 安装目录：`.agents/plugins/marketplace.json`、`.claude-plugin/marketplace.json`、`catalog/plugins.json`。
-- 文档与验证：必要的安装/独立更新说明、针对新插件的验证；现有 `ai-dev-protocol` 快照及同步逻辑不改。
+- 文档与验证：必要的安装和独立更新说明、针对新插件的验证。
 - 业务 API、数据库和依赖：无。
 
 ## 实现与审查
 
-先按 `skill-creator` 与 `plugin-creator` 格式在独立源码目录建立插件；将上游保留行为、消除无益抽象的思想改写为面向本项目的判断规则和 Java/Spring 示例，注明来源及许可。验证源码版本后导出可追溯快照，按仓库指南补齐安装入口和独立更新说明，避免声称现有 ai-dev-protocol 同步脚本维护新插件。以针对产物的格式检查、场景推演和范围/兼容性自检审查；复杂度允许时进行独立审查。
+先按 `skill-creator` 与 `plugin-creator` 格式在独立源码目录建立插件；将上游保留行为、消除无益抽象的思想改写为面向本项目的判断规则和 Java/Spring 示例，注明来源及许可。验证源码版本后导出可追溯快照，按仓库指南补齐安装入口和独立更新说明。以针对产物的格式检查、场景推演和范围/兼容性自检审查；复杂度允许时进行独立审查。
 
 ## 验证方式
 
@@ -46,4 +46,4 @@
 
 ## 风险与范围变化
 
-仓库目前主要维护 `ai-dev-protocol` 发布快照，现有同步/校验脚本不会自动覆盖新插件；只增加本插件所需的身份、来源和维护约束。后续变更仍须按项目既有流程审查与验证；个人插件安装配置不在本次修改范围。
+仅增加本插件所需的身份、来源和维护约束。后续变更仍须按项目既有流程审查与验证；个人插件安装配置不在本次修改范围。

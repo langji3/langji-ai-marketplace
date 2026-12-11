@@ -1,51 +1,7 @@
-# Langji AI Marketplace MVP Design
+# Langji AI Marketplace MVP 设计（历史摘要）
 
-## Goal
+2026 年 6 月的首版设计把市场定位为分发仓库：插件在各自的源码仓库维护，市场收录经过验证、可供宿主读取的发布快照。
 
-Create a lightweight marketplace repository that distributes validated AI plugin snapshots, starting with `ai-dev-protocol`, without turning the marketplace into the source-of-truth for plugin rules.
+`catalog/plugins.json` 是工具无关的目录；`.agents/plugins/marketplace.json` 和 `.claude-plugin/marketplace.json` 分别供 Codex 和 Claude Code 发现安装入口。发布快照只包含安装所需的资源，不携带源码仓库的 Git 历史。首版不负责自动发布、复杂版本解析或 CI。
 
-## Scope
-
-- Create marketplace-level documentation and installation guides.
-- Add a Codex marketplace entrypoint at `.agents/plugins/marketplace.json`.
-- Add a Claude Code marketplace entrypoint at `.claude-plugin/marketplace.json`.
-- Add a tool-agnostic catalog at `catalog/plugins.json`.
-- Add a local sync script for `ai-dev-protocol`.
-- Store the validated `ai-dev-protocol` distribution snapshot under `plugins/ai-dev-protocol/`.
-
-## Non-Goals
-
-- No CI pipeline.
-- No package publishing.
-- No automatic tag or release workflow.
-- No complex version resolution.
-- No rule authoring inside this repository.
-
-## Repository Boundaries
-
-- This repository is for distribution only.
-- Plugin rules and adapters continue to live in their own source repositories.
-- The marketplace stores release snapshots that are safe for tools to install from directly.
-- Snapshot contents must exclude source-control metadata, editor metadata, build artifacts, and source-repository-only scripts.
-
-## Architecture
-
-### Marketplace Index Layer
-
-`catalog/plugins.json` provides a tool-neutral plugin listing for future consumers, while `.agents/plugins/marketplace.json` is the Codex-specific marketplace entrypoint and `.claude-plugin/marketplace.json` is the Claude Code marketplace entrypoint.
-
-### Snapshot Layer
-
-`plugins/ai-dev-protocol/` stores the validated release snapshot that Codex, Claude Code, and Cursor consume. The snapshot contains installable plugin assets rather than the full source repository history.
-
-### Sync Layer
-
-`scripts/sync-ai-dev-protocol.ps1` synchronizes the source repository `https://github.com/langji3/ai-dev-protocol.git` into the marketplace snapshot and validates required plugin assets. For local development, it can also read from an explicit `-SourcePath`.
-
-## Validation
-
-- Confirm the marketplace index exposes `ai-dev-protocol`.
-- Confirm the Claude Code marketplace manifest exposes `ai-dev-protocol`.
-- Confirm the snapshot contains `.codex-plugin/plugin.json`.
-- Confirm the snapshot contains `skills/`.
-- Confirm the marketplace docs explain how each tool consumes the snapshot.
+本文记录当时的设计边界。当前收录情况以[市场首页](../../../README.md)为准。
