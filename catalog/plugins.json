@@ -8,9 +8,15 @@
     {
       "name": "apifox-fast",
       "displayName": "Apifox Fast",
-      "status": "registered",
-      "description": "Apifox 工具插件（已登记，尚未发布）。",
-      "category": "Coding"
+      "description": "Faster Apifox CLI workflows: batch export snapshots, in-process payload validation, dependency-ordered concurrent writes, and a Windows direct-connect proxy.",
+      "sourceProject": "apifox-fast",
+      "sourceRepository": "https://github.com/langji3/apifox-fast",
+      "version": "0.1.0",
+      "category": "Coding",
+      "tools": [
+        "codex",
+        "claude-code"
+      ]
     },
     {
       "name": "code-simplifier",

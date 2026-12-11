@@ -3,8 +3,9 @@ import argparse
 import json
 from pathlib import Path
 import re
+from stat import FILE_ATTRIBUTE_REPARSE_POINT
 
-from validate_code_simplifier import read_json, validate as validate_code_simplifier
+from validate_code_simplifier import digest, read_json, validate as validate_code_simplifier
 
 
 def entries(path):
@@ -15,6 +16,34 @@ def entries(path):
             raise ValueError(f"{path}: invalid or duplicate plugin name {name!r}")
         result[name] = entry
     return result
+
+
+def validate_release(root, name, entry):
+    record = read_json(root / "catalog/releases" / f"{name}.json")
+    if (record.get("schemaVersion") != 1 or record.get("plugin") != name
+            or record.get("sourceRepository") != entry["sourceRepository"]
+            or record.get("version") != entry["version"]):
+        raise ValueError(f"{name}: release identity differs from catalog")
+    if not re.fullmatch(r"[0-9a-f]{40}", record.get("sourceCommit", "")):
+        raise ValueError(f"{name}: expected a full source commit")
+    if record.get("hashAlgorithm") != "sha256-text-lf-utf8-v1":
+        raise ValueError(f"{name}: unsupported hash algorithm")
+
+    directory = root / "plugins" / name
+    actual = {}
+    pending = [directory]
+    while pending:
+        path = pending.pop()
+        if path.is_symlink() or getattr(path.lstat(), "st_file_attributes", 0) & FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError(f"{name}: linked snapshot path {path}")
+        if path.is_dir():
+            pending.extend(path.iterdir())
+        elif path.is_file():
+            actual[path.relative_to(directory).as_posix()] = digest(path.read_bytes())
+        else:
+            raise ValueError(f"{name}: unexpected snapshot path {path}")
+    if actual != record.get("files"):
+        raise ValueError(f"{name}: snapshot differs from recorded source contents")
 
 
 def validate_marketplace(root):
@@ -56,8 +85,11 @@ def validate_marketplace(root):
                     or (tool == "claude-code" and listing["version"] != version)):
                 raise ValueError(f"{index}: {name} differs from snapshot")
 
-    if "code-simplifier" in published:
-        validate_code_simplifier(root)
+    for name, entry in published.items():
+        if name == "code-simplifier":
+            validate_code_simplifier(root)
+        else:
+            validate_release(root, name, entry)
     return {"published": sorted(published), "registered": sorted(registered)}
 
 if __name__ == "__main__":

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "plugin": "apifox-fast",
+  "version": "0.1.0",
+  "sourceProject": "apifox-fast",
+  "sourceRepository": "https://github.com/langji3/apifox-fast",
+  "sourceCommit": "fa6e88b7b0c90a5822e6c33ae535db0794758e66",
+  "hashAlgorithm": "sha256-text-lf-utf8-v1",
+  "files": {
+    ".claude-plugin/plugin.json": "75e2835d26141718470214173e38af83bb3b345d634648962dddc63ee7d6f57e",
+    ".codex-plugin/plugin.json": "e6b673cd9fd6541a0a1b1b334823152eb10146b4ba39a0b801be93fdfe398af6",
+    "CHANGELOG.md": "0a21eb50cdb84cf2e0e6ccde31f4c0b602123c79323547ccbaf064e84832c284",
+    "LICENSE": "96e78a9ce85795b117c8929887bdb78f88bf23f7b85a31f0872cde4dff7e92cd",
+    "README.md": "829f821ba964394dad44634fcde9c5e1b0d659c2067a9aac73efad0978df1d67",
+    "skills/apifox-fast/SKILL.md": "404e69abea61bd60ddfb201dd210ac10a54fc748fc55770b8fc74a05a68a22fb",
+    "skills/apifox-fast/references/manifest.md": "1e55572fdfccbbf6df8ac41ddca9000decd34df034ca55e8effc01ec60b66e65",
+    "skills/apifox-fast/scripts/apifox-batch.mjs": "5ea2a0fdad2e5d257cde221267e07e03680a8dbdb866e693679b263b631ac13b",
+    "skills/apifox-fast/scripts/direct-proxy.go": "2a34351d62f915cf8800bcf2b8697ac818b7bbab63839fba64a516b416a831a8"
+  }
+}

@@ -6,6 +6,25 @@
   "description": "Team plugin marketplace for AI-assisted development tools.",
   "plugins": [
     {
+      "name": "apifox-fast",
+      "displayName": "Apifox Fast",
+      "description": "Faster Apifox CLI workflows: batch export snapshots, in-process payload validation, dependency-ordered concurrent writes, and a Windows direct-connect proxy.",
+      "source": "./plugins/apifox-fast",
+      "version": "0.1.0",
+      "author": {
+        "name": "Langji"
+      },
+      "homepage": "https://github.com/langji3/apifox-fast",
+      "repository": "https://github.com/langji3/apifox-fast",
+      "category": "Coding",
+      "keywords": [
+        "apifox",
+        "cli",
+        "api-sync",
+        "performance"
+      ]
+    },
+    {
       "name": "code-simplifier",
       "displayName": "Code Simplifier",
       "description": "Review and simplify implementation code for readability while preserving behavior.",
