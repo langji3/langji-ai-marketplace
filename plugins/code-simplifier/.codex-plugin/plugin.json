@@ -1,7 +1,7 @@
 {
   "name": "code-simplifier",
-  "version": "0.1.0",
-  "description": "Review and simplify implementation code for readability without changing behavior or taking over the project's workflow.",
+  "version": "0.2.0",
+  "description": "Write clear implementation code, simplify existing code without changing behavior, and review changes for concrete quality issues.",
   "author": {
     "name": "Langji"
   },
@@ -16,8 +16,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Code Simplifier",
-    "shortDescription": "Spot avoidable complexity while preserving behavior",
-    "longDescription": "Review implementation code for speculative branches, redundant abstractions, and hard-to-follow business flow. During authorized edits, simplify only the task's scope while keeping contracts, permissions, transactions, and side effects intact.",
+    "shortDescription": "Write, simplify, and review readable code",
+    "longDescription": "Choose names that reveal side effects, make failure cases explicit, and keep business logic easy to follow. Introduce abstractions for concrete needs and test what callers observe. Simplifications preserve behavior; reviews report findings without edits.",
     "developerName": "Langji",
     "category": "Coding",
     "websiteURL": "https://github.com/langji3/code-simplifier",
@@ -26,6 +26,7 @@
       "Write"
     ],
     "defaultPrompt": [
+      "Implement this feature using the project's conventions and verify what callers observe.",
       "Review this code for avoidable complexity and behavior risks.",
       "Simplify the authorized changes while preserving behavior."
     ]

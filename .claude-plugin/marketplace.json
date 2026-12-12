@@ -27,9 +27,9 @@
     {
       "name": "code-simplifier",
       "displayName": "Code Simplifier",
-      "description": "Review and simplify implementation code for readability while preserving behavior.",
+      "description": "Write clear implementation code, simplify existing code without changing behavior, and review changes for concrete quality issues.",
       "source": "./plugins/code-simplifier",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": {
         "name": "Langji"
       },

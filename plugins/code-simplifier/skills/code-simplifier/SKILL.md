@@ -1,26 +1,22 @@
 ---
 name: code-simplifier
-description: Review implementation code for avoidable complexity and behavior-preserving simplification. Use during code review, requested readability refactors, or authorized code changes; focus on the specified or currently edited scope.
+description: Guide readable, predictable implementation when writing features or fixes, reviewing code quality, or simplifying existing code without changing its behavior.
 ---
 
 # Code Simplifier
 
-Make business logic easier to read in sequence, with no change to its observable behavior. Follow the target project's conventions. This skill supplies code-quality judgment; the project's existing process controls requirements, branches, plans, commits, integration, and delivery.
+Write code a caller can use correctly and a maintainer can follow in order. Use the project's domain terms, error conventions, and test tools. Apply these judgments within the requested scope and the project's existing development workflow.
 
-## Scope and mode
+## Five rules for writing and simplifying code
 
-- In a code review, inspect the requested scope and report only concrete, evidenced findings with their location, consequence, and a proportionate suggestion. Do not edit code merely because this skill was selected. If there is no meaningful finding, say so.
-- During an authorized implementation or simplification, improve only code already in the task's scope. Automatic discovery never grants permission to refactor neighboring code or remove a product capability.
-- Before proposing an abstraction, query, or deletion, read the relevant implementation, callers, data relationships, and tests or UI contracts. Distinguish known requirements from imagined future cases.
+1. **Name the business action and make effects visible.** A caller should be able to tell whether an operation reads, decides, or changes state. A method called `canSubmit` invites repeated calls; it should not also save a submission. For a new API, separate the check from the write when both operations are needed, or name the command for the action it performs.
+2. **Give success, absence, and failure distinct meanings when callers need to distinguish them.** A successful query with no matches can return an empty list. Returning that same list after a database timeout tells the caller the query succeeded. Use the project's existing way to report failures; recover only when the fallback satisfies the contract.
+3. **Keep the business flow readable in sequence.** Leave a short, single-use step inline if extracting it only makes the reader jump. Extract when a name can hide a complicated decision, share a rule, or mark a real boundary such as a transaction or permission check. Neither line count nor caller count decides this.
+4. **Abstract around a real requirement.** Share logic when it represents the same rule and should change for the same reason. Two unrelated deadlines can both be 30 days today. Before adding a registry, query, configuration option, or wrapper, identify the present need it serves; before removing one, check its callers and the data it represents.
+5. **Verify what a caller can observe.** Choose checks that would fail if the promised behavior broke. For a rejected debit, verify the reported failure *and* that the balance is unchanged. Avoid asserting private helper calls; a side effect such as charging a customer only once can itself be part of the contract.
 
-## Decisions that improve readability
+## Apply the rules to the task
 
-- Keep short, single-use, sequential steps in the business flow when a helper would only force a reader to jump elsewhere. Extract when there is a specific benefit: actual reuse, isolating complicated logic, or making a transaction, permission, or other meaningful boundary explicit. A method need not have multiple callers to be justified.
-- Avoid branches, configuration, services, tools, and database work for scenarios that the actual contract does not require. If options are genuinely fixed, an ordered immutable constant can express them clearly; dynamic data should stay dynamic. Do not turn the fixed-options example into a universal caching rule.
-- Prefer names and straightforward control flow over clever compression. Fewer lines or methods are not the goal; preserve useful shared validation and do not fuse distinct responsibilities into a giant method.
-
-## Behavior boundary
-
-Preserve accepted requests, response contents and order, exceptions, authorization, transaction scope, persistence, external calls, and other side effects. Check the before/after path and run relevant verification when editing. If the desirable change would remove an existing option or alter a contract, identify it as a requirement change for the project's normal decision process; do not implement it under a simplification request alone.
-
-For example, a Java/Spring `/filters` endpoint whose options are fixed might return an ordered `List.of(PERSON, PET)` rather than count rows for each option. First check the endpoint contract and callers: if `ALL` is already exposed, removing it changes behavior; if a shared permission check or `@Transactional` method defines a real boundary, retain it even if it is short. Conversely, a private helper called once that merely assembles two adjacent response fields may obscure the service flow and be clearer inline.
+- **Feature or fix:** Read the relevant callers and nearby implementation. Identify the behavior the request adds or changes, implement it using the rules above, and verify the affected paths. Keep unrelated behavior and code outside the edit.
+- **Simplification:** Establish existing behavior from callers, tests, and data or UI contracts before editing. Preserve accepted inputs, response contents and order, errors, permissions, transaction scope, persisted state, and observable effects on external systems. Check the before/after paths and run relevant verification. If a cleanup would change a contract, surface it separately. For example, keep an existing `ALL` option even if the current screen no longer displays it.
+- **Review:** Judge a feature or fix against the requested behavior, and a cleanup against the existing contract. Report only concrete findings: location, consequence for a caller or maintainer, and a proportionate suggestion. Leave files untouched unless edits were requested. If there is no meaningful finding, say so.
